@@ -1,0 +1,1411 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' dir='rtl' lang='ar' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <meta content='#07050a' name='theme-color'/>
+  <title><data:blog.pageTitle/></title>
+  <b:include data='blog' name='all-head-content'/>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;display=swap' rel='stylesheet'/>
+
+  <!--
+    كود Google AdSense:
+    بعد قبول مدونتك في AdSense، احذف علامتي التعليق أعلى وأسفل السطر التالي،
+    ثم استبدل ca-pub-XXXXXXXXXXXXXXXX برقم الناشر الخاص بك (يبدأ بـ ca-pub-).
+    ملاحظة: إذا ربطت AdSense من صفحة «الأرباح» في بلوجر فلا حاجة لهذا السطر.
+  <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX'/>
+  -->
+
+  <b:skin><![CDATA[
+    :root {
+      --bg-void: #07050a;
+      --bg-deep: #0c0912;
+      --bg-surface: rgba(20, 14, 28, 0.78);
+      --bg-surface-solid: #140e1c;
+      --bg-card-hover: rgba(28, 19, 40, 0.92);
+
+      /* درجة بين الموف والفايلوت */
+      --mauve-violet: #9e5fd1;
+      --mauve-soft: #b684db;
+      --violet-core: #8244c9;
+      --violet-glow: #c084fc;
+      --plum-dark: #2c163d;
+
+      --border-subtle: rgba(182, 132, 219, 0.16);
+      --border-glow: rgba(158, 95, 209, 0.45);
+
+      --text-main: #f5f2f9;
+      --text-muted: #a699b8;
+      --text-dim: #766987;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-glow: 0 0 36px rgba(130, 68, 201, 0.22);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 85% -5%, rgba(158, 95, 209, 0.22), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 10% 15%, rgba(130, 68, 201, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 35% at 50% 95%, rgba(182, 132, 219, 0.10), transparent 60%);
+    }
+
+    a { color: var(--mauve-soft); }
+    img { max-width: 100%; height: auto; }
+
+    /* شبكة خلفية خفيفة جداً */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(182, 132, 219, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(182, 132, 219, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 30%, transparent 100%);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* إخفاء شريط بلوجر العلوي الافتراضي بشكل أنيق */
+    #navbar-iframe { opacity: 0.85; }
+
+    /* ===== شريط التنقل (Navbar) ===== */
+    header.site-header {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      margin-top: 14px;
+      background: rgba(12, 9, 18, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--mauve-soft), var(--violet-core));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(158, 95, 209, 0.45);
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #09060d;
+      overflow: hidden;
+    }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+    .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-name { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .brand-tag { font-size: 0.72rem; color: var(--mauve-soft); }
+
+    nav.main-nav { display: flex; align-items: center; gap: 6px; }
+
+    nav.main-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    nav.main-nav a:hover,
+    nav.main-nav a.active {
+      color: var(--text-main);
+      background: rgba(158, 95, 209, 0.14);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--mauve-soft) 0%, var(--mauve-violet) 48%, var(--violet-core) 100%);
+      color: #0b0612;
+      box-shadow: 0 6px 22px rgba(158, 95, 209, 0.36);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(158, 95, 209, 0.55);
+      filter: brightness(1.06);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-glow);
+      background: rgba(158, 95, 209, 0.12);
+    }
+
+    .mobile-menu-btn { display: none; width: 40px; height: 40px; padding: 0; }
+
+    /* ===== المساحات الإعلانية ===== */
+    .ad-section { margin: 18px 0; }
+    .ad-section .widget { background: transparent; border: 0; padding: 0; }
+    .ad-slot, .ad-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 90px;
+      padding: 18px;
+      text-align: center;
+      color: var(--mauve-soft);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px dashed rgba(182, 132, 219, 0.38);
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(158, 95, 209, 0.14), transparent 70%),
+        rgba(20, 14, 28, 0.55);
+      overflow: hidden;
+    }
+    .ad-slot ins, .ad-slot iframe, .ad-section ins { max-width: 100%; }
+    .ad-slot-label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    #ad-header .ad-slot, #ad-header .ad-placeholder { min-height: 100px; }
+    #ad-mid { margin: 8px 0 34px; }
+    #ad-mid .ad-slot, #ad-mid .ad-placeholder { min-height: 120px; }
+    #ad-post-bottom { margin: 26px 0 10px; }
+    #ad-post-bottom .ad-slot, #ad-post-bottom .ad-placeholder { min-height: 250px; }
+    .ad-section .widget-title, .ad-section h2.title { display: none; }
+
+    /* توزيع الأعمدة: الهيرو وشريط الأقسام بعرض كامل، والمقالات بجانب الشريط الجانبي */
+    .main-col,
+    .main-col > .section,
+    .main-col > .section > .widget {
+      display: contents;
+    }
+    .content-layout .hero,
+    .content-layout .controls-bar {
+      grid-column: 1 / -1;
+    }
+    .content-layout .hero { padding-bottom: 12px; }
+    .content-layout .controls-bar { margin-top: 8px; }
+    .posts-column { min-width: 0; }
+    .content-layout > .sidebar { grid-column: 2; }
+    body.is-list .content-layout > .single-post { display: none; }
+    body.is-list #ad-post-bottom { display: none; }
+
+    /* ===== القسم الرئيسي (Hero) ===== */
+    section.hero {
+      padding: 58px 0 42px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(158, 95, 209, 0.12);
+      border: 1px solid rgba(182, 132, 219, 0.3);
+      color: var(--mauve-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--violet-glow);
+      box-shadow: 0 0 10px var(--violet-glow);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(110deg, #e9d5ff 0%, var(--mauve-soft) 40%, var(--mauve-violet) 75%, var(--violet-core) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p.lead {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-item strong { display: block; font-size: 1.35rem; font-weight: 900; color: var(--text-main); }
+    .stat-item span { font-size: 0.82rem; color: var(--text-dim); }
+
+    /* بطاقة المقال المميز في الهيرو */
+    .hero-visual {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: linear-gradient(155deg, rgba(44, 22, 61, 0.72), rgba(14, 10, 20, 0.92));
+      border: 1px solid rgba(182, 132, 219, 0.28);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow-glow), var(--shadow-card);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    a.hero-visual:hover { transform: translateY(-4px); border-color: var(--border-glow); }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 210px;
+      height: 210px;
+      background: radial-gradient(circle, rgba(182, 132, 219, 0.38), transparent 70%);
+      pointer-events: none;
+    }
+
+    .featured-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(192, 132, 252, 0.16);
+      color: var(--violet-glow);
+      margin-bottom: 14px;
+    }
+
+    .featured-preview-art {
+      position: relative;
+      height: 150px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(192, 132, 252, 0.55), transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(130, 68, 201, 0.65), transparent 55%),
+        linear-gradient(135deg, #160c24 0%, #2c1540 50%, #0d0814 100%);
+      border: 1px solid rgba(182, 132, 219, 0.22);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .featured-preview-art img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .swatch-row { display: flex; gap: 8px; align-items: center; width: 100%; position: relative; }
+
+    .swatch { flex: 1; height: 28px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18); }
+
+    .hero-visual h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; color: var(--text-main); }
+    .hero-visual p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .palette-hexes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .hex-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(7, 5, 10, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--mauve-soft);
+      transition: var(--transition);
+    }
+
+    .read-more-inline { color: var(--mauve-soft); font-weight: 700; font-size: 0.86rem; }
+
+    /* ===== شريط البحث والتصفية ===== */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 18px 0 26px;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+    }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .pill-btn:hover { color: var(--text-main); border-color: var(--border-glow); }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--mauve-violet), var(--violet-core));
+      color: #0b0612;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(158, 95, 209, 0.35);
+    }
+
+    .search-box { position: relative; min-width: 240px; flex: 0 1 300px; }
+    .search-box form { margin: 0; }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(7, 5, 10, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 14px 9px 36px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--mauve-violet);
+      box-shadow: 0 0 0 3px rgba(158, 95, 209, 0.18);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    /* ===== المحتوى الرئيسي + الشريط الجانبي ===== */
+    .content-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 26px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+
+    .content-layout .main-col, .content-layout .section { min-width: 0; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-head h2::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, var(--mauve-soft), var(--violet-core));
+    }
+
+    .posts-count { font-size: 0.84rem; color: var(--text-dim); }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    article.post-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    article.post-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-glow);
+      box-shadow: 0 14px 36px rgba(130, 68, 201, 0.22);
+    }
+
+    .post-thumb {
+      height: 138px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .post-thumb img.thumb-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+    article.post-card:hover .post-thumb img.thumb-img { transform: scale(1.05); }
+    .post-thumb.has-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 5, 10, 0.35), rgba(7, 5, 10, 0.05) 50%, rgba(7, 5, 10, 0.55));
+    }
+
+    .post-card:nth-child(4n+1) .post-thumb {
+      background: radial-gradient(circle at 80% 25%, rgba(192, 132, 252, 0.45), transparent 55%),
+                  linear-gradient(135deg, #12091d 0%, #31174a 100%);
+    }
+    .post-card:nth-child(4n+2) .post-thumb {
+      background: radial-gradient(circle at 20% 70%, rgba(182, 132, 219, 0.45), transparent 55%),
+                  linear-gradient(135deg, #0b0712 0%, #241236 100%);
+    }
+    .post-card:nth-child(4n+3) .post-thumb {
+      background: radial-gradient(circle at 50% 10%, rgba(158, 95, 209, 0.52), transparent 60%),
+                  linear-gradient(135deg, #150c21 0%, #261238 100%);
+    }
+    .post-card:nth-child(4n+4) .post-thumb {
+      background: radial-gradient(circle at 85% 80%, rgba(130, 68, 201, 0.55), transparent 55%),
+                  linear-gradient(135deg, #09060f 0%, #2e1842 100%);
+    }
+
+    .post-cat {
+      position: relative;
+      z-index: 2;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 5, 10, 0.72);
+      border: 1px solid rgba(182, 132, 219, 0.3);
+      color: var(--mauve-soft);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-decoration: none;
+    }
+
+    .post-icon-badge {
+      position: relative;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(158, 95, 209, 0.2);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      display: grid;
+      place-items: center;
+      color: #f3e8ff;
+    }
+
+    .post-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+    .post-meta a { color: var(--text-dim); text-decoration: none; }
+
+    .post-body h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.45; margin-bottom: 8px; color: var(--text-main); }
+    .post-body h3 a { color: inherit; text-decoration: none; }
+    .post-body h3 a:hover { color: var(--mauve-soft); }
+
+    .post-body p, .post-snippet {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(182, 132, 219, 0.1);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--mauve-soft);
+    }
+    .post-footer a { color: var(--mauve-soft); text-decoration: none; display: flex; justify-content: space-between; width: 100%; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-glow);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    /* ترقيم الصفحات */
+    .pager {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== صفحة المقال ===== */
+    article.single-post {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .single-post .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--mauve-soft);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+
+    .single-post h1.post-title {
+      font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .single-post .post-meta { font-size: 0.86rem; margin-bottom: 18px; }
+    .single-labels { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+
+    .single-featured {
+      margin: 6px 0 24px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+    .single-featured img { display: block; width: 100%; }
+
+    .article-content {
+      color: #d9d0e4;
+      font-size: 1.04rem;
+      line-height: 2;
+    }
+    .article-content p { margin-bottom: 16px; }
+    .article-content h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 30px 0 12px;
+      padding-right: 14px;
+      border-right: 4px solid var(--mauve-violet);
+      line-height: 1.4;
+    }
+    .article-content h3 { font-size: 1.18rem; font-weight: 800; color: var(--mauve-soft); margin: 24px 0 10px; }
+    .article-content ul, .article-content ol { margin: 8px 0 18px; padding-right: 24px; }
+    .article-content li { margin-bottom: 8px; }
+    .article-content li::marker { color: var(--mauve-violet); }
+    .article-content a { color: var(--violet-glow); text-decoration: underline; text-underline-offset: 3px; }
+    .article-content img { border-radius: 14px; border: 1px solid var(--border-subtle); margin: 10px 0; }
+    .article-content blockquote {
+      margin: 20px 0;
+      padding: 16px 20px;
+      border-right: 4px solid var(--mauve-soft);
+      background: rgba(158, 95, 209, 0.10);
+      border-radius: 12px;
+      color: #efe6f8;
+      font-weight: 600;
+    }
+    .article-content pre, .article-content code {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #060409;
+      color: #e9d5ff;
+      border-radius: 8px;
+    }
+    .article-content code { padding: 2px 6px; font-size: 0.9em; }
+    .article-content pre { padding: 16px; overflow: auto; margin: 16px 0; border: 1px solid var(--border-subtle); border-radius: 14px; }
+    .article-content table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    .article-content th, .article-content td { border: 1px solid var(--border-subtle); padding: 8px 10px; }
+    .article-content iframe { max-width: 100%; border-radius: 14px; }
+
+    .share-box {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .share-box .share-title { font-weight: 800; margin-left: 6px; }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(158, 95, 209, 0.1);
+      border: 1px solid rgba(182, 132, 219, 0.22);
+      color: var(--text-main);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .share-btn:hover { background: rgba(158, 95, 209, 0.25); border-color: var(--border-glow); }
+
+    /* روابط التنقل بين المقالات */
+    .post-nav-links { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+    .post-nav-links a { text-decoration: none; }
+
+    /* التعليقات */
+    #comments { margin-top: 28px; }
+    #comments h3, #comments h4 { color: var(--text-main); margin-bottom: 12px; }
+    .comments .comment-block, #comments .comment { color: var(--text-muted); }
+    #comment-editor { width: 100%; min-height: 220px; border-radius: 12px; border: 1px solid var(--border-subtle); background: #0c0912; }
+    .comments a { color: var(--mauve-soft); }
+
+    /* ===== الشريط الجانبي (Sidebar) ===== */
+    aside.sidebar { display: flex; flex-direction: column; gap: 18px; }
+    aside.sidebar .section { display: flex; flex-direction: column; gap: 18px; }
+
+    .widget, aside.sidebar .widget {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .widget h2, .widget h3.title, .widget .title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .widget p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px; }
+
+    .newsletter-form { display: flex; flex-direction: column; gap: 10px; }
+
+    .newsletter-form input, .widget input[type='text'], .widget input[type='email'], .widget input[type='search'] {
+      width: 100%;
+      background: rgba(7, 5, 10, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .newsletter-form input:focus { border-color: var(--mauve-violet); }
+
+    .tags-cloud, .widget .label-size, .cloud-label-widget-content { display: flex; flex-wrap: wrap; gap: 8px; }
+    .widget .label-size a, .cloud-label-widget-content a { font-size: 0.8rem !important; }
+
+    .tag-btn, .widget .label-size a, .cloud-label-widget-content li a {
+      appearance: none;
+      background: rgba(158, 95, 209, 0.1);
+      border: 1px solid rgba(182, 132, 219, 0.2);
+      color: var(--mauve-soft);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .tag-btn:hover, .widget .label-size a:hover { background: rgba(158, 95, 209, 0.25); color: #fff; }
+    .cloud-label-widget-content li { list-style: none; display: inline-block; }
+
+    .social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .social-item {
+      background: rgba(7, 5, 10, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: var(--transition);
+      display: block;
+    }
+
+    .social-item:hover { border-color: var(--mauve-violet); background: rgba(158, 95, 209, 0.14); }
+
+    .widget ul { list-style: none; }
+    .widget ul li { margin-bottom: 8px; }
+    .widget ul li a { color: var(--text-muted); text-decoration: none; font-size: 0.88rem; }
+    .widget ul li a:hover { color: var(--mauve-soft); }
+    .sidebar .widget-content img { border-radius: 12px; }
+
+    /* Follow by email */
+    .follow-by-email-inner input[type='text'], .follow-by-email-inner input { background: rgba(7,5,10,.8); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px 14px; font-family: inherit; }
+    .follow-by-email-inner .follow-by-email-submit input, .follow-by-email-inner input[type='submit'] {
+      background: linear-gradient(135deg, var(--mauve-soft), var(--violet-core));
+      color: #0b0612; font-weight: 700; border: 0; cursor: pointer;
+    }
+
+    /* ===== الفوتر ===== */
+    footer.site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0 42px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--text-dim);
+      font-size: 0.86rem;
+    }
+    footer.site-footer a { color: var(--mauve-soft); text-decoration: none; }
+    footer.site-footer .widget { background: transparent; border: 0; padding: 0; }
+    footer.site-footer .section { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 200;
+      background: linear-gradient(135deg, #211230, #12091c);
+      border: 1px solid var(--mauve-violet);
+      color: #f5f2f9;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(158, 95, 209, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ===== التجاوب ===== */
+    @media (max-width: 960px) {
+      section.hero { grid-template-columns: 1fr; padding-top: 38px; }
+      .content-layout { grid-template-columns: 1fr; }
+      .content-layout > .sidebar { grid-column: auto; }
+    }
+
+    @media (max-width: 720px) {
+      nav.main-nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: rgba(14, 10, 22, 0.98);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 12px;
+      }
+      nav.main-nav.open { display: flex; }
+      .mobile-menu-btn { display: inline-flex; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .header-actions .hide-sm { display: none; }
+      article.single-post { padding: 22px 18px; }
+      .search-box { flex: 1 1 100%; }
+    }
+  ]]></b:skin>
+</head>
+<body expr:class='data:view.isSingleItem ? &quot;is-single&quot; : &quot;is-list&quot;'>
+  <div aria-hidden='true' class='bg-grid'/>
+
+  <div class='app-shell'>
+    <!-- الهيدر -->
+    <header class='site-header'>
+      <a class='brand' expr:href='data:blog.homepageUrl'>
+        <div class='brand-icon'>ت</div>
+        <div class='brand-text'>
+          <span class='brand-name'><data:blog.title/></span>
+          <span class='brand-tag'>Blogger Dark Edition</span>
+        </div>
+      </a>
+
+      <nav aria-label='التنقل الرئيسي' class='main-nav' id='mainNav'>
+        <a class='active' expr:href='data:blog.homepageUrl'>الرئيسية</a>
+        <a expr:href='data:blog.homepageUrl + "#posts"'>المقالات</a>
+        <a expr:href='data:blog.homepageUrl + "search/label/" + "تقنية"'>تقنية</a>
+        <a expr:href='data:blog.homepageUrl + "search/label/" + "ألعاب"'>ألعاب</a>
+        <a expr:href='data:blog.homepageUrl + "search/label/" + "تصميم"'>تصميم</a>
+        <a expr:href='data:blog.homepageUrl + "search/label/" + "برمجة"'>برمجة</a>
+      </nav>
+
+      <div class='header-actions'>
+        <a class='btn btn-primary hide-sm' expr:href='data:blog.homepageUrl + "#posts"'>
+          <svg fill='none' height='16' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' viewBox='0 0 24 24' width='16'><polyline points='16 18 22 12 16 6'/><polyline points='8 6 2 12 8 18'/></svg>
+          <span>أحدث المقالات</span>
+        </a>
+        <button aria-label='فتح القائمة' class='btn btn-ghost mobile-menu-btn' id='mobileMenuBtn' type='button'>
+          <svg fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-width='2.2' viewBox='0 0 24 24' width='18'><line x1='3' x2='21' y1='6' y2='6'/><line x1='3' x2='21' y1='12' y2='12'/><line x1='3' x2='21' y1='18' y2='18'/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- مساحة إعلانية علوية -->
+    <b:section class='ad-section ad-header' id='ad-header' maxwidgets='2' showaddelement='yes'>
+      <b:widget id='HTML1' locked='false' title='مساحة إعلانية — Google AdSense' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<div class="ad-placeholder">مساحة إعلانية — Google AdSense</div>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <div class='ad-slot ad-slot-top'><data:content/></div>
+        </b:includable>
+      </b:widget>
+    </b:section>
+
+    <!-- المحتوى: المقالات + الشريط الجانبي -->
+    <main class='content-layout' id='posts'>
+      <div class='main-col'>
+        <b:section class='main-section' id='main' showaddelement='no'>
+          <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='showDate'>true</b:widget-setting>
+              <b:widget-setting name='showLabels'>true</b:widget-setting>
+              <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+              <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+              <b:widget-setting name='showAuthor'>false</b:widget-setting>
+              <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+              <b:widget-setting name='showPostTitle'>true</b:widget-setting>
+              <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+            </b:widget-settings>
+
+            <b:includable id='main' var='top'>
+              <!-- ===== صفحات القوائم: الرئيسية / الأرشيف / التصنيفات / البحث ===== -->
+              <b:if cond='data:view.isMultipleItems'>
+                <b:if cond='data:view.isHomepage'>
+                  <section class='hero' id='top'>
+                    <div>
+                      <div class='hero-pill'>
+                        <span class='dot'/>
+                        <span>مدونة تقنية عربية • مراجعات وشروحات وأخبار</span>
+                      </div>
+                      <h1>
+                        كل ما يخص التقنية
+                        <span class='gradient-text'>بلغة بسيطة</span>
+                        وبأسلوب عصري
+                      </h1>
+                      <p class='lead'>
+                        <b:if cond='data:blog.metaDescription'><data:blog.metaDescription/><b:else/>شروحات تقنية، مراجعات أجهزة وألعاب، وأفكار تصميم وبرمجة، في تصميم داكن أنيق بلمسات زجاجية وإضاءة هادئة بين الموف والفايلوت، متجاوب مع الجوال والكمبيوتر.</b:if>
+                      </p>
+                      <div class='hero-cta'>
+                        <a class='btn btn-primary' href='#postsGrid'>استعراض المقالات</a>
+                        <a class='btn btn-ghost' expr:href='data:blog.homepageUrl + "search/label/" + "تقنية"'>قسم التقنية</a>
+                      </div>
+                      <div class='hero-stats'>
+                        <div class='stat-item'>
+                          <strong>100%</strong>
+                          <span>متجاوب مع الجوال</span>
+                        </div>
+                        <div class='stat-item'>
+                          <strong>RTL</strong>
+                          <span>دعم كامل للعربي</span>
+                        </div>
+                        <div class='stat-item'>
+                          <strong>تقنية</strong>
+                          <span>محتوى عربي متخصص</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <b:if cond='not data:posts.empty'>
+                      <b:loop index='fi' values='data:posts' var='fp'>
+                        <b:if cond='data:fi == 0'>
+                          <a class='hero-visual' expr:href='data:fp.url'>
+                            <span class='featured-badge'>مقال مميز</span>
+                            <div class='featured-preview-art'>
+                              <b:if cond='data:fp.featuredImage'>
+                                <img expr:alt='data:fp.title' expr:src='resizeImage(data:fp.featuredImage, 640, "640:300")'/>
+                              <b:else/>
+                                <div class='swatch-row'>
+                                  <div class='swatch' style='background:#07050a;'/>
+                                  <div class='swatch' style='background:#2c163d;'/>
+                                  <div class='swatch' style='background:#8244c9;'/>
+                                  <div class='swatch' style='background:#9e5fd1;'/>
+                                  <div class='swatch' style='background:#b684db;'/>
+                                </div>
+                              </b:if>
+                            </div>
+                            <h3><data:fp.title/></h3>
+                            <p><b:eval expr='snippet(data:fp.body, {length: 120, linebreaks: false})'/></p>
+                            <span class='read-more-inline'>اقرأ المقال ←</span>
+                          </a>
+                        </b:if>
+                      </b:loop>
+                    <b:else/>
+                      <div class='hero-visual'>
+                        <span class='featured-badge'>لوحة الألوان المعتمدة</span>
+                        <div class='featured-preview-art'>
+                          <div class='swatch-row'>
+                            <div class='swatch' style='background:#07050a;'/>
+                            <div class='swatch' style='background:#2c163d;'/>
+                            <div class='swatch' style='background:#8244c9;'/>
+                            <div class='swatch' style='background:#9e5fd1;'/>
+                            <div class='swatch' style='background:#b684db;'/>
+                          </div>
+                        </div>
+                        <h3>تدرج الموف × الفايلوت الداكن</h3>
+                        <p>هوية بصرية داكنة بين الموف والفايلوت تمنح مدونتك طابعاً فخماً ومريحاً للعين.</p>
+                        <div class='palette-hexes'>
+                          <span class='hex-chip'>#07050a</span>
+                          <span class='hex-chip'>#140e1c</span>
+                          <span class='hex-chip'>#8244c9</span>
+                          <span class='hex-chip'>#9e5fd1</span>
+                          <span class='hex-chip'>#b684db</span>
+                        </div>
+                      </div>
+                    </b:if>
+                  </section>
+                </b:if>
+
+                <!-- شريط الأقسام والبحث -->
+                <section aria-label='تصفية المقالات' class='controls-bar' id='categories'>
+                  <div class='filter-pills' id='filterPills'>
+                    <a expr:class='data:view.isHomepage ? "pill-btn active" : "pill-btn"' expr:href='data:blog.homepageUrl'>الكل</a>
+                    <a class='pill-btn' data-label='تقنية' expr:href='data:blog.homepageUrl + "search/label/" + "تقنية"'>تقنية</a>
+                    <a class='pill-btn' data-label='ألعاب' expr:href='data:blog.homepageUrl + "search/label/" + "ألعاب"'>ألعاب</a>
+                    <a class='pill-btn' data-label='تصميم' expr:href='data:blog.homepageUrl + "search/label/" + "تصميم"'>تصميم</a>
+                    <a class='pill-btn' data-label='برمجة' expr:href='data:blog.homepageUrl + "search/label/" + "برمجة"'>برمجة</a>
+                  </div>
+
+                  <div class='search-box'>
+                    <form expr:action='data:blog.searchUrl' method='get'>
+                      <svg fill='none' height='16' stroke='currentColor' stroke-linecap='round' stroke-width='2.2' viewBox='0 0 24 24' width='16'><circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/></svg>
+                      <input aria-label='ابحث في المقالات' expr:value='data:view.isSearch ? data:view.search.query : ""' name='q' placeholder='ابحث في المقالات...' type='search'/>
+                    </form>
+                  </div>
+                </section>
+
+                <div class='posts-column'>
+                <div class='section-head'>
+                  <h2>
+                    <b:if cond='data:view.isSearch and data:view.search.label'>
+                      قسم: <data:view.search.label/>
+                    <b:elseif cond='data:view.isSearch'/>
+                      نتائج البحث
+                    <b:elseif cond='data:view.isArchive'/>
+                      الأرشيف
+                    <b:else/>
+                      أحدث التدوينات
+                    </b:if>
+                  </h2>
+                  <span class='posts-count'><data:posts.size/> <b:if cond='data:posts.size == 1'>مقال<b:else/>مقالات</b:if></span>
+                </div>
+
+                <div class='posts-grid' id='postsGrid'>
+                  <b:loop index='i' values='data:posts' var='post'>
+                    <article class='post-card'>
+                      <div expr:class='data:post.featuredImage ? "post-thumb has-image" : "post-thumb"'>
+                        <b:if cond='data:post.featuredImage'>
+                          <img class='thumb-img' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, "640:360")' loading='lazy'/>
+                        </b:if>
+                        <b:if cond='data:post.labels'>
+                          <a class='post-cat' expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a>
+                        <b:else/>
+                          <span class='post-cat'>التقني</span>
+                        </b:if>
+                        <span aria-hidden='true' class='post-icon-badge'>
+                          <svg fill='none' height='18' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.1' viewBox='0 0 24 24' width='18'><path d='M12 20h9'/><path d='M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z'/></svg>
+                        </span>
+                      </div>
+                      <div class='post-body'>
+                        <div class='post-meta'>
+                          <span><data:post.date/></span>
+                          <b:if cond='data:post.labels'>
+                            <span>•</span>
+                            <span><data:post.labels.first.name/></span>
+                          </b:if>
+                        </div>
+                        <h3><a expr:href='data:post.url'><data:post.title/></a></h3>
+                        <p class='post-snippet'><b:eval expr='snippet(data:post.body, {length: 170, linebreaks: false})'/></p>
+                        <div class='post-footer'>
+                          <a expr:href='data:post.url'>
+                            <span>اقرأ المقال</span>
+                            <span>←</span>
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  </b:loop>
+                  <b:if cond='data:posts.empty'>
+                    <div class='empty-state'>ما لقينا مقالات مطابقة. جرّب كلمة ثانية أو ارجع إلى <a expr:href='data:blog.homepageUrl'>الصفحة الرئيسية</a>.</div>
+                  </b:if>
+                </div>
+
+                <div class='pager'>
+                  <b:if cond='data:newerPageUrl'>
+                    <a class='btn btn-ghost' expr:href='data:newerPageUrl'>→ مشاركات أحدث</a>
+                  </b:if>
+                  <b:if cond='data:olderPageUrl'>
+                    <a class='btn btn-primary' expr:href='data:olderPageUrl'>مشاركات أقدم ←</a>
+                  </b:if>
+                </div>
+                </div>
+              </b:if>
+
+              <!-- ===== صفحة المقال / الصفحة الثابتة ===== -->
+              <b:if cond='data:view.isSingleItem'>
+                <b:loop values='data:posts' var='post'>
+                  <article class='single-post hentry post'>
+                    <a class='back-home' expr:href='data:blog.homepageUrl'>→ العودة إلى الرئيسية</a>
+                    <b:if cond='data:post.labels'>
+                      <div class='single-labels'>
+                        <b:loop values='data:post.labels' var='label'>
+                          <a class='tag-btn' expr:href='data:label.url'><data:label.name/></a>
+                        </b:loop>
+                      </div>
+                    </b:if>
+                    <h1 class='post-title entry-title'><data:post.title/></h1>
+                    <div class='post-meta'>
+                      <b:if cond='data:post.date'><span><data:post.date/></span></b:if>
+                      <b:if cond='data:post.author'>
+                        <span>•</span>
+                        <span><data:post.author.name/></span>
+                      </b:if>
+                      <b:if cond='data:post.allowComments'>
+                        <span>•</span>
+                        <a expr:href='data:post.url + "#comments"'><data:post.numberOfComments/> تعليق</a>
+                      </b:if>
+                    </div>
+
+                    <div class='article-content post-body entry-content'>
+                      <data:post.body/>
+                    </div>
+
+                    <b:if cond='data:view.isPost'>
+                      <div class='share-box'>
+                        <span class='share-title'>شارك المقال:</span>
+                        <a class='share-btn' expr:href='"https://twitter.com/intent/tweet?url=" + data:post.url + "&amp;text=" + data:post.title' rel='noopener' target='_blank'>إكس (X)</a>
+                        <a class='share-btn' expr:href='"https://wa.me/?text=" + data:post.title + " " + data:post.url' rel='noopener' target='_blank'>واتساب</a>
+                        <a class='share-btn' expr:href='"https://t.me/share/url?url=" + data:post.url + "&amp;text=" + data:post.title' rel='noopener' target='_blank'>تيليجرام</a>
+                        <a class='share-btn' expr:href='"https://www.facebook.com/sharer/sharer.php?u=" + data:post.url' rel='noopener' target='_blank'>فيسبوك</a>
+                        <button class='share-btn copy-link-btn' expr:data-url='data:post.url' type='button'>نسخ الرابط</button>
+                      </div>
+                    </b:if>
+
+                    <div class='post-nav-links'>
+                      <a class='btn btn-ghost' expr:href='data:blog.homepageUrl'>العودة إلى الرئيسية</a>
+                    </div>
+
+                    <b:if cond='data:view.isPost and data:post.allowComments'>
+                      <section id='comments'>
+                        <b:include data='post' name='comments'/>
+                      </section>
+                    </b:if>
+                  </article>
+                </b:loop>
+              </b:if>
+            </b:includable>
+
+            <b:includable id='comments' var='post'>
+              <div class='comments' id='comments'>
+                <b:if cond='data:post.numberOfComments &gt; 0'>
+                  <h3 class='title'><data:post.numberOfComments/> تعليق</h3>
+                  <div id='blog-pager-older-link'/>
+                  <b:loop values='data:post.comments' var='comment'>
+                    <div class='comment' expr:id='"c" + data:comment.id'>
+                      <div class='comment-header'>
+                        <span class='user'><b:if cond='data:comment.authorUrl'><a expr:href='data:comment.authorUrl' rel='nofollow'><data:comment.author/></a><b:else/><data:comment.author/></b:if></span>
+                        <span class='datetime'><data:comment.timestamp/></span>
+                      </div>
+                      <p class='comment-content'><data:comment.body/></p>
+                    </div>
+                  </b:loop>
+                </b:if>
+                <b:if cond='data:post.commentFormIframeSrc'>
+                  <h3 class='title'>أضف تعليقاً</h3>
+                  <iframe class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:post.commentFormHeight' expr:src='data:post.commentFormIframeSrc' id='comment-editor' name='comment-editor' width='100%'/>
+                </b:if>
+              </div>
+            </b:includable>
+
+            <b:includable id='postCommentsAndAd' var='post'>
+              <b:if cond='data:post.allowComments'>
+                <b:include data='post' name='comments'/>
+              </b:if>
+            </b:includable>
+
+            <b:includable id='feedLinks'/>
+            <b:includable id='postPagination'/>
+          </b:widget>
+        </b:section>
+      </div>
+
+      <!-- الشريط الجانبي -->
+      <aside class='sidebar'>
+        <b:section class='sidebar-section' id='sidebar' showaddelement='yes'>
+          <b:widget id='HTML2' locked='false' title='النشرة البريدية' type='HTML' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='content'><![CDATA[<p>اشترك عشان توصلك أحدث التدوينات والشروحات التقنية أول بأول.</p><div class="social-grid"><a class="social-item" href="#posts">تصفّح المقالات</a><a class="social-item" href="#categories">الأقسام</a></div>]]></b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div class='widget-newsletter' id='contact'>
+                <h3 class='title'>
+                  <svg fill='none' height='18' stroke='#b684db' stroke-width='2.2' viewBox='0 0 24 24' width='18'><path d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z'/><polyline points='22,6 12,13 2,6'/></svg>
+                  <data:title/>
+                </h3>
+                <data:content/>
+              </div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='Label1' locked='false' title='الوسوم الشائعة' type='Label' version='2' visible='true'>
+            <b:includable id='main'>
+              <h3 class='title'>
+                <svg fill='none' height='18' stroke='#b684db' stroke-width='2.2' viewBox='0 0 24 24' width='18'><path d='M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z'/><line x1='7' x2='7.01' y1='7' y2='7'/></svg>
+                <data:title/>
+              </h3>
+              <div class='tags-cloud'>
+                <b:loop values='data:labels' var='label'>
+                  <a class='tag-btn' expr:href='data:label.url'><data:label.name/></a>
+                </b:loop>
+                <b:if cond='not data:labels'>
+                  <a class='tag-btn' expr:href='data:blog.homepageUrl + "search/label/" + "تقنية"'>#تقنية</a>
+                  <a class='tag-btn' expr:href='data:blog.homepageUrl + "search/label/" + "ألعاب"'>#ألعاب</a>
+                  <a class='tag-btn' expr:href='data:blog.homepageUrl + "search/label/" + "تصميم"'>#تصميم</a>
+                  <a class='tag-btn' expr:href='data:blog.homepageUrl + "search/label/" + "برمجة"'>#برمجة</a>
+                </b:if>
+              </div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='HTML3' locked='false' title='تواصل سريع' type='HTML' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='content'><![CDATA[<div class="social-grid"><a class="social-item" href="https://t.me/yourchannel" rel="noopener" target="_blank">تيليجرام</a><a class="social-item" href="https://x.com/yourhandle" rel="noopener" target="_blank">إكس (X)</a><a class="social-item" href="https://youtube.com/@yourchannel" rel="noopener" target="_blank">يوتيوب</a><a class="social-item" href="https://discord.gg/yourserver" rel="noopener" target="_blank">ديسكورد</a></div>]]></b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <h3 class='title'><data:title/></h3>
+              <data:content/>
+            </b:includable>
+          </b:widget>
+        </b:section>
+      </aside>
+    </main>
+
+    <!-- مساحة إعلانية وسط الصفحة -->
+    <b:section class='ad-section ad-mid' id='ad-mid' maxwidgets='2' showaddelement='yes'>
+      <b:widget id='HTML4' locked='false' title='مساحة إعلانية — Google AdSense' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<div class="ad-placeholder">مساحة إعلانية — Google AdSense</div>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <div class='ad-slot ad-slot-mid'><data:content/></div>
+        </b:includable>
+      </b:widget>
+    </b:section>
+
+    <!-- مساحة إعلانية أسفل المقال -->
+    <b:section class='ad-section ad-post-bottom' id='ad-post-bottom' maxwidgets='2' showaddelement='yes'>
+        <b:widget id='HTML5' locked='false' title='مساحة إعلانية — Google AdSense' type='HTML' version='2' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='content'><![CDATA[<div class="ad-placeholder">مساحة إعلانية — Google AdSense</div>]]></b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main'>
+            <div class='ad-slot ad-slot-bottom'><data:content/></div>
+          </b:includable>
+        </b:widget>
+    </b:section>
+
+    <!-- الفوتر -->
+    <footer class='site-footer'>
+      <div>© 2026 <data:blog.title/> — جميع الحقوق محفوظة</div>
+      <b:section class='footer-section' id='footer' showaddelement='yes'/>
+      <div>تصميم متجاوب مخصّص لمنصة <strong style='color:var(--mauve-soft);'>Blogger</strong></div>
+    </footer>
+  </div>
+
+  <div aria-live='polite' class='toast' id='toast' role='status'/>
+
+  <script>
+  //<![CDATA[
+    (function () {
+      var mainNav = document.getElementById('mainNav');
+      var menuBtn = document.getElementById('mobileMenuBtn');
+      if (menuBtn && mainNav) {
+        menuBtn.addEventListener('click', function () {
+          mainNav.classList.toggle('open');
+        });
+        mainNav.addEventListener('click', function (e) {
+          if (e.target.tagName === 'A') {
+            mainNav.classList.remove('open');
+          }
+        });
+      }
+
+      // تمييز القسم الحالي في أزرار التصفية
+      var path = decodeURIComponent(window.location.pathname || '');
+      var pills = document.querySelectorAll('.pill-btn[data-label]');
+      for (var i = 0; i < pills.length; i++) {
+        var label = pills[i].getAttribute('data-label');
+        if (path.indexOf('/search/label/' + label) !== -1) {
+          pills[i].classList.add('active');
+        }
+      }
+
+      // نسخ رابط المقال
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+      }
+      var copyBtns = document.querySelectorAll('.copy-link-btn');
+      for (var j = 0; j < copyBtns.length; j++) {
+        copyBtns[j].addEventListener('click', function () {
+          var url = this.getAttribute('data-url') || window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () { showToast('تم نسخ رابط المقال ✨'); }, function () { showToast(url); });
+          } else {
+            showToast(url);
+          }
+        });
+      }
+    })();
+  //]]>
+  </script>
+</body>
+</html>

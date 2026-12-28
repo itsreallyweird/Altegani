@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التقني — واجهة مدونة Blogger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #07050a;
+      --bg-deep: #0c0912;
+      --bg-surface: rgba(20, 14, 28, 0.78);
+      --bg-surface-solid: #140e1c;
+      --bg-card-hover: rgba(28, 19, 40, 0.92);
+
+      /* درجة بين الموف والفايلوت */
+      --mauve-violet: #9e5fd1;
+      --mauve-soft: #b684db;
+      --violet-core: #8244c9;
+      --violet-glow: #c084fc;
+      --plum-dark: #2c163d;
+
+      --border-subtle: rgba(182, 132, 219, 0.16);
+      --border-glow: rgba(158, 95, 209, 0.45);
+
+      --text-main: #f5f2f9;
+      --text-muted: #a699b8;
+      --text-dim: #766987;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-glow: 0 0 36px rgba(130, 68, 201, 0.22);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 85% -5%, rgba(158, 95, 209, 0.22), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 10% 15%, rgba(130, 68, 201, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 35% at 50% 95%, rgba(182, 132, 219, 0.10), transparent 60%);
+    }
+
+    /* شبكة خلفية خفيفة جداً */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(182, 132, 219, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(182, 132, 219, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, black 30%, transparent 100%);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== شريط التنقل (Navbar) ===== */
+    header.site-header {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      margin-top: 14px;
+      background: rgba(12, 9, 18, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--mauve-soft), var(--violet-core));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(158, 95, 209, 0.45);
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #09060d;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      color: var(--mauve-soft);
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav.main-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    nav.main-nav a:hover,
+    nav.main-nav a.active {
+      color: var(--text-main);
+      background: rgba(158, 95, 209, 0.14);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--mauve-soft) 0%, var(--mauve-violet) 48%, var(--violet-core) 100%);
+      color: #0b0612;
+      box-shadow: 0 6px 22px rgba(158, 95, 209, 0.36);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(158, 95, 209, 0.55);
+      filter: brightness(1.06);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-glow);
+      background: rgba(158, 95, 209, 0.12);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+    }
+
+    /* ===== القسم الرئيسي (Hero) ===== */
+    section.hero {
+      padding: 58px 0 42px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(158, 95, 209, 0.12);
+      border: 1px solid rgba(182, 132, 219, 0.3);
+      color: var(--mauve-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--violet-glow);
+      box-shadow: 0 0 10px var(--violet-glow);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(110deg, #e9d5ff 0%, var(--mauve-soft) 40%, var(--mauve-violet) 75%, var(--violet-core) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p.lead {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* بطاقة المعاينة الجمالية في الهيرو */
+    .hero-visual {
+      position: relative;
+      background: linear-gradient(155deg, rgba(44, 22, 61, 0.72), rgba(14, 10, 20, 0.92));
+      border: 1px solid rgba(182, 132, 219, 0.28);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow-glow), var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 210px;
+      height: 210px;
+      background: radial-gradient(circle, rgba(182, 132, 219, 0.38), transparent 70%);
+      pointer-events: none;
+    }
+
+    .featured-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(192, 132, 252, 0.16);
+      color: var(--violet-glow);
+      margin-bottom: 14px;
+    }
+
+    .featured-preview-art {
+      height: 150px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(192, 132, 252, 0.55), transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(130, 68, 201, 0.65), transparent 55%),
+        linear-gradient(135deg, #160c24 0%, #2c1540 50%, #0d0814 100%);
+      border: 1px solid rgba(182, 132, 219, 0.22);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .swatch {
+      flex: 1;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-visual h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-visual p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .palette-hexes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hex-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(7, 5, 10, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--mauve-soft);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .hex-chip:hover {
+      border-color: var(--violet-glow);
+      color: #fff;
+    }
+
+    /* ===== شريط البحث والتصفية ===== */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 18px 0 26px;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .pill-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-glow);
+    }
+
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--mauve-violet), var(--violet-core));
+      color: #0b0612;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(158, 95, 209, 0.35);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 240px;
+      flex: 0 1 300px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(7, 5, 10, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 14px 9px 36px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--mauve-violet);
+      box-shadow: 0 0 0 3px rgba(158, 95, 209, 0.18);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    /* ===== المحتوى الرئيسي + الشريط الجانبي ===== */
+    .content-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 26px;
+      align-items: start;
+      margin-bottom: 60px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-head h2::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, var(--mauve-soft), var(--violet-core));
+    }
+
+    .posts-count {
+      font-size: 0.84rem;
+      color: var(--text-dim);
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    article.post-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    article.post-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-glow);
+      box-shadow: 0 14px 36px rgba(130, 68, 201, 0.22);
+    }
+
+    .post-thumb {
+      height: 138px;
+      padding: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .post-thumb.t1 {
+      background: radial-gradient(circle at 80% 25%, rgba(192, 132, 252, 0.45), transparent 55%),
+                  linear-gradient(135deg, #12091d 0%, #31174a 100%);
+    }
+    .post-thumb.t2 {
+      background: radial-gradient(circle at 20% 70%, rgba(182, 132, 219, 0.45), transparent 55%),
+                  linear-gradient(135deg, #0b0712 0%, #241236 100%);
+    }
+    .post-thumb.t3 {
+      background: radial-gradient(circle at 50% 10%, rgba(158, 95, 209, 0.52), transparent 60%),
+                  linear-gradient(135deg, #150c21 0%, #261238 100%);
+    }
+    .post-thumb.t4 {
+      background: radial-gradient(circle at 85% 80%, rgba(130, 68, 201, 0.55), transparent 55%),
+                  linear-gradient(135deg, #09060f 0%, #2e1842 100%);
+    }
+
+    .post-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 5, 10, 0.72);
+      border: 1px solid rgba(182, 132, 219, 0.3);
+      color: var(--mauve-soft);
+      backdrop-filter: blur(8px);
+    }
+
+    .post-icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(158, 95, 209, 0.2);
+      border: 1px solid rgba(192, 132, 252, 0.28);
+      display: grid;
+      place-items: center;
+      color: #f3e8ff;
+    }
+
+    .post-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .post-body h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .post-body p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(182, 132, 219, 0.1);
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--mauve-soft);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-glow);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    /* ===== الشريط الجانبي (Sidebar) ===== */
+    aside.sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .widget {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .widget h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .widget p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .newsletter-form input {
+      width: 100%;
+      background: rgba(7, 5, 10, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--mauve-violet);
+    }
+
+    .tags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-btn {
+      appearance: none;
+      background: rgba(158, 95, 209, 0.1);
+      border: 1px solid rgba(182, 132, 219, 0.2);
+      color: var(--mauve-soft);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tag-btn:hover {
+      background: rgba(158, 95, 209, 0.25);
+      color: #fff;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .social-item {
+      background: rgba(7, 5, 10, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .social-item:hover {
+      border-color: var(--mauve-violet);
+      background: rgba(158, 95, 209, 0.14);
+    }
+
+    /* ===== الفوتر ===== */
+    footer.site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0 42px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--text-dim);
+      font-size: 0.86rem;
+    }
+
+    /* ===== المودال (قراءة المقال / كود Blogger) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 2, 8, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface-solid);
+      border: 1px solid rgba(182, 132, 219, 0.35);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), var(--shadow-glow);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.79rem;
+      line-height: 1.55;
+      background: #060409;
+      color: #e9d5ff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      max-height: 400px;
+      overflow: auto;
+      white-space: pre;
+      margin-bottom: 16px;
+    }
+
+    .article-content {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+
+    .article-content p {
+      margin-bottom: 14px;
+    }
+
+    .steps-list {
+      margin: 12px 0 18px;
+      padding-right: 20px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .steps-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      z-index: 200;
+      background: linear-gradient(135deg, #211230, #12091c);
+      border: 1px solid var(--mauve-violet);
+      color: #f5f2f9;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 18px rgba(158, 95, 209, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== التجاوب ===== */
+    @media (max-width: 960px) {
+      section.hero {
+        grid-template-columns: 1fr;
+        padding-top: 38px;
+      }
+      .content-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav.main-nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: rgba(14, 10, 22, 0.98);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        padding: 12px;
+      }
+      nav.main-nav.open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .posts-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-actions .hide-sm {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- الهيدر -->
+    <header class="site-header">
+      <a href="#top" class="brand">
+        <div class="brand-icon">ت</div>
+        <div class="brand-text">
+          <span class="brand-name">التقني</span>
+          <span class="brand-tag">Blogger Dark Edition</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <a href="#top" class="active">الرئيسية</a>
+        <a href="#posts">المقالات</a>
+        <a href="#categories">الأقسام</a>
+        <a href="#contact">النشرة البريدية</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-primary" id="openCodeBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          <span>كود Blogger</span>
+        </button>
+        <button class="btn btn-ghost mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="فتح القائمة">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- الهيرو -->
+    <section class="hero" id="top">
+      <div>
+        <div class="hero-pill">
+          <span class="dot"></span>
+          <span>ثيم أسود × موف فايلوت جاهز لـ Blogger</span>
+        </div>
+        <h1>
+          واجهة مدونتك بستايل
+          <span class="gradient-text">فخم وجامد</span>
+          على درجات الموف والفايلوت
+        </h1>
+        <p class="lead">
+          تصميم عصري داكن بلمسات زجاجية وإضاءة نيون هادئة بين الموف والفايلوت، متجاوب مع الجوال والكمبيوتر ومجهّز للتركيب المباشر في منصة بلوجر.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="copyQuickBtn" type="button">نسخ كود XML لبلوجر</button>
+          <a href="#posts" class="btn btn-ghost" style="text-decoration:none;">استعراض المقالات</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>متجاوب مع الجوال</span>
+          </div>
+          <div class="stat-item">
+            <strong>RTL</strong>
+            <span>دعم كامل للعربي</span>
+          </div>
+          <div class="stat-item">
+            <strong>XML</strong>
+            <span>جاهز للّصق في Blogger</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <span class="featured-badge">لوحة الألوان المعتمدة</span>
+        <div class="featured-preview-art">
+          <div class="swatch-row">
+            <div class="swatch" style="background:#07050a;" title="#07050a"></div>
+            <div class="swatch" style="background:#2c163d;" title="#2c163d"></div>
+            <div class="swatch" style="background:#8244c9;" title="#8244c9"></div>
+            <div class="swatch" style="background:#9e5fd1;" title="#9e5fd1"></div>
+            <div class="swatch" style="background:#b684db;" title="#b684db"></div>
+          </div>
+        </div>
+        <h3>تدرج الموف × الفايلوت الداكن</h3>
+        <p>اضغط على أي كود لون بالأسفل لنسخه واستخدامه مباشرة في تخصيص مدونتك:</p>
+        <div class="palette-hexes">
+          <button class="hex-chip" type="button" data-copy="#07050a">#07050a</button>
+          <button class="hex-chip" type="button" data-copy="#140e1c">#140e1c</button>
+          <button class="hex-chip" type="button" data-copy="#8244c9">#8244c9</button>
+          <button class="hex-chip" type="button" data-copy="#9e5fd1">#9e5fd1</button>
+          <button class="hex-chip" type="button" data-copy="#b684db">#b684db</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط الأقسام والبحث -->
+    <section id="categories" class="controls-bar" aria-label="تصفية المقالات">
+      <div class="filter-pills" id="filterPills">
+        <button class="pill-btn active" type="button" data-cat="الكل">الكل</button>
+        <button class="pill-btn" type="button" data-cat="تقنية">تقنية</button>
+        <button class="pill-btn" type="button" data-cat="ألعاب">ألعاب</button>
+        <button class="pill-btn" type="button" data-cat="تصميم">تصميم</button>
+        <button class="pill-btn" type="button" data-cat="برمجة">برمجة</button>
+      </div>
+
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="searchInput" type="search" placeholder="ابحث في المقالات..." aria-label="ابحث في المقالات" />
+      </div>
+    </section>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="content-layout" id="posts">
+      <section>
+        <div class="section-head">
+          <h2>أحدث التدوينات</h2>
+          <span class="posts-count" id="postsCount">4 مقالات</span>
+        </div>
+
+        <div class="posts-grid" id="postsGrid"></div>
+      </section>
+
+      <!-- الشريط الجانبي -->
+      <aside class="sidebar">
+        <div class="widget" id="contact">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b684db" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            النشرة البريدية
+          </h3>
+          <p>اشترك عشان توصلك أحدث التدوينات والتصاميم أول بأول.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="example@email.com" required />
+            <button type="submit" class="btn btn-primary">اشترك الآن</button>
+          </form>
+        </div>
+
+        <div class="widget">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b684db" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+            الوسوم الشائعة
+          </h3>
+          <div class="tags-cloud" id="tagsCloud">
+            <button class="tag-btn" type="button" data-tag="بلوجر">#بلوجر</button>
+            <button class="tag-btn" type="button" data-tag="HTML">#HTML</button>
+            <button class="tag-btn" type="button" data-tag="تصميم">#تصميم</button>
+            <button class="tag-btn" type="button" data-tag="ألعاب">#ألعاب</button>
+            <button class="tag-btn" type="button" data-tag="CSS">#CSS</button>
+            <button class="tag-btn" type="button" data-tag="SEO">#SEO</button>
+          </div>
+        </div>
+
+        <div class="widget">
+          <h3>تواصل سريع</h3>
+          <div class="social-grid">
+            <button class="social-item" type="button" data-copy="https://t.me/yourchannel">تيليجرام</button>
+            <button class="social-item" type="button" data-copy="https://x.com/yourhandle">إكس (X)</button>
+            <button class="social-item" type="button" data-copy="https://youtube.com/@yourchannel">يوتيوب</button>
+            <button class="social-item" type="button" data-copy="https://discord.gg/yourserver">ديسكورد</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="site-footer">
+      <div>© 2026 التقني — جميع الحقوق محفوظة</div>
+      <div>تصميم متجاوب مخصّص لمنصة <strong style="color:var(--mauve-soft);">Blogger</strong></div>
+    </footer>
+  </div>
+
+  <!-- مودال قراءة المقال -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="articleTitle">عنوان المقال</h3>
+        <button class="btn btn-ghost" id="closeArticleBtn" type="button">إغلاق</button>
+      </div>
+      <div id="articleMeta" class="post-meta" style="margin-bottom:14px;"></div>
+      <div id="articleBody" class="article-content"></div>
+    </div>
+  </div>
+
+  <!-- مودال كود Blogger الجاهز -->
+  <div class="modal-backdrop" id="codeModal" role="dialog" aria-modal="true" aria-labelledby="codeModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="codeModalTitle">كود قالب Blogger جاهز (HTML / XML)</h3>
+        <button class="btn btn-ghost" id="closeCodeBtn" type="button">إغلاق</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;">
+        طريقة التركيب في مدونتك خلال دقيقة:
+      </p>
+      <ol class="steps-list">
+        <li>افتح لوحة تحكم <strong>Blogger</strong> ثم اذهب إلى <strong>المظهر (Theme)</strong>.</li>
+        <li>اضغط السهم بجانب «تخصيص» واختر <strong>تعديل HTML (Edit HTML)</strong>.</li>
+        <li>امسح الكود القديم والصق الكود أدناه ثم اضغط <strong>حفظ</strong>.</li>
+      </ol>
+      <pre class="code-box" id="bloggerCodePre"></pre>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="copyModalCodeBtn" type="button">نسخ الكود بالكامل</button>
+        <button class="btn btn-ghost" id="closeCodeBtn2" type="button">تم</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const POSTS = [
+      {
+        id: 1,
+        cat: 'تقنية',
+        title: 'كيف تركّب قالب موف فايلوت في مدونة بلوجر بخطوات بسيطة',
+        excerpt: 'دليل سريع يوضح لك كيفية تعديل ملف XML وإضافة القوائم وربط الأقسام بدون أخطاء برمجية.',
+        date: '19 ديسمبر 2026',
+        readTime: '3 دقائق',
+        thumb: 't1',
+        tags: ['بلوجر', 'HTML', 'CSS'],
+        content: [
+          'يبدأ تركيب القالب في Blogger من لوحة التحكم ثم قسم «المظهر»، حيث يمكنك فتح محرر HTML ولصق الكود الجديد مباشرة.',
+          'قبل استبدال القالب الحالي، يُنصح دائماً بأخذ نسخة احتياطية (Backup) من مظهرك القديم حتى تتمكن من الرجوع إليه في أي وقت.',
+          'بعد الحفظ، توجّه إلى قسم «التنسيق» لتحديث اسم المدونة والروابط العلوية وإضافة أدواتك المفضلة مثل البحث والتسميات.'
+        ]
+      },
+      {
+        id: 2,
+        cat: 'تصميم',
+        title: 'سر اختيار تدرج لوني بين الموف والفايلوت مع الخلفية السوداء',
+        excerpt: 'ليش يطلع التباين فخم ومريح للعين؟ نظرة على توزيع الإضاءة الزجاجية وتدرجات الظلال الداكنة.',
+        date: '17 ديسمبر 2026',
+        readTime: '4 دقائق',
+        thumb: 't2',
+        tags: ['تصميم', 'CSS'],
+        content: [
+          'الجمع بين الأسود العميق (#07050a) ودرجة موف-فايلوت (#9e5fd1) يعطي عمقاً بصرياً قوياً بدون إجهاد العين أثناء القراءة.',
+          'استخدم اللون الفاتح (#b684db) للعناوين الفرعية والأزرار المهمة فقط، وخلّي النصوص الأساسية بدرجة أبيض مائل للبنفسجي الفاتح (#f5f2f9).',
+          'الحدود الشفافة الخفيفة (rgba) مع خلفية ضبابية (backdrop-filter) تعطي الكروت طابع Glassmorphism عصري وجامد.'
+        ]
+      },
+      {
+        id: 3,
+        cat: 'برمجة',
+        title: 'تحسين سرعة مدونتك وتوافقها مع محركات البحث SEO',
+        excerpt: 'تعديلات بسيطة في كود HTML والخطوط تجعل تحميل صفحتك خاطفاً على الجوال والكمبيوتر.',
+        date: '14 ديسمبر 2026',
+        readTime: '5 دقائق',
+        thumb: 't3',
+        tags: ['SEO', 'HTML', 'بلوجر'],
+        content: [
+          'استخدام أيقونات SVG المدمجة بدلاً من مكتبات أيقونات ثقيلة يقلّل وقت تحميل الصفحة بشكل ملحوظ.',
+          'تأكد من وجود وسم meta viewport وعناوين هرمية مرتبة (H1 واحد رئيسي ثم H2 و H3) لتسهيل فهرسة مقالاتك في جوجل.',
+          'تقليل الصور الخارجية الثقيلة واستبدال البطاقات البصرية بتدرجات CSS أنيقة يرفع أداء المدونة بشكل كبير.'
+        ]
+      },
+      {
+        id: 4,
+        cat: 'ألعاب',
+        title: 'تنسيق قسم خاص بمراجعات الألعاب وأخبار السيت أب الداكن',
+        excerpt: 'أفكار لترتيب بطاقات المقالات والتصنيفات بحيث يناسب مدونات الجيمنج وصنّاع المحتوى.',
+        date: '10 ديسمبر 2026',
+        readTime: '3 دقائق',
+        thumb: 't4',
+        tags: ['ألعاب', 'تصميم'],
+        content: [
+          'ثيم الموف والفايلوت مع الأسود يناسب بقوة مجتمع الألعاب والـ RGB والـ Streaming لأنه يعطي هوية بصرية مميزة.',
+          'يمكنك تخصيص تسميات مثل «مراجعات»، «أخبار الألعاب»، و«السيت أب» في Blogger ليظهر كل قسم بوضوح في شريط التصنيف.',
+          'أضف روابط الديسكورد وتيليجرام في الشريط الجانبي لزيادة التفاعل وبناء مجتمع حول مدونتك.'
+        ]
+      }
+    ];
+
+    const BLOGGER_XML_TEMPLATE = `<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:responsive='true' dir='rtl' lang='ar'
+      xmlns='http://www.w3.org/1999/xhtml'
+      xmlns:b='http://www.google.com/2005/gml/b'
+      xmlns:data='http://www.google.com/2005/gml/data'
+      xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'/>
+  <title><data:blog.pageTitle/></title>
+  <link href='https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;display=swap' rel='stylesheet'/>
+  <b:skin><![CDATA[
+    :root {
+      --bg-void: #07050a;
+      --bg-surface: rgba(20, 14, 28, 0.82);
+      --mauve-violet: #9e5fd1;
+      --mauve-soft: #b684db;
+      --violet-core: #8244c9;
+      --border-subtle: rgba(182, 132, 219, 0.18);
+      --text-main: #f5f2f9;
+      --text-muted: #a699b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      line-height: 1.75;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 85% -5%, rgba(158, 95, 209, 0.24), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 10% 15%, rgba(130, 68, 201, 0.14), transparent 60%);
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+    header {
+      margin: 14px auto; padding: 14px 20px;
+      background: rgba(12, 9, 18, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { color: var(--text-main); text-decoration: none; font-weight: 900; font-size: 1.2rem; }
+    .hero { padding: 48px 0 32px; text-align: center; }
+    .hero h1 {
+      font-size: 2.3rem; font-weight: 900; margin-bottom: 12px;
+      background: linear-gradient(110deg, #e9d5ff, #b684db, #8244c9);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+    .post {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px; padding: 22px; margin-bottom: 18px;
+      transition: 0.25s ease;
+    }
+    .post:hover { border-color: rgba(158, 95, 209, 0.55); transform: translateY(-2px); }
+    .post h2 a { color: var(--text-main); text-decoration: none; }
+    .post h2 a:hover { color: var(--mauve-soft); }
+    .post-body { color: var(--text-muted); margin-top: 10px; }
+    footer {
+      text-align: center; padding: 26px 0; color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle); margin-top: 34px;
+    }
+  ]]></b:skin>
+</head>
+<body>
+  <div class='wrap'>
+    <header>
+      <a class='brand' expr:href='data:blog.homepageUrl'><data:blog.title/></a>
+      <span style='color:#b684db;font-size:0.85rem;font-weight:700;'>التقني • Blogger</span>
+    </header>
+
+    <section class='hero'>
+      <h1><data:blog.title/></h1>
+      <p><data:blog.metaDescription/></p>
+    </section>
+
+    <b:section id='main' showaddelement='yes'>
+      <b:widget id='Blog1' locked='true' title='رسائل المدونة' type='Blog' version='1'>
+        <b:includable id='main'>
+          <b:loop values='data:posts' var='post'>
+            <article class='post'>
+              <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+              <div class='post-body'><data:post.body/></div>
+            </article>
+          </b:loop>
+        </b:includable>
+      </b:widget>
+    </b:section>
+
+    <footer>&#169; 2026 التقني — جميع الحقوق محفوظة</footer>
+  </div>
+</body>
+</html>`;
+
+    let activeCategory = 'الكل';
+    let searchQuery = '';
+
+    const postsGrid = document.getElementById('postsGrid');
+    const postsCount = document.getElementById('postsCount');
+    const searchInput = document.getElementById('searchInput');
+    const filterPills = document.getElementById('filterPills');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('تم فتح الكود — يمكنك نسخه يدوياً');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderPosts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = POSTS.filter(post => {
+        const matchCat = activeCategory === 'الكل' || post.cat === activeCategory;
+        const matchQ = !q ||
+          post.title.toLowerCase().includes(q) ||
+          post.excerpt.toLowerCase().includes(q) ||
+          post.tags.some(t => t.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      postsCount.textContent = filtered.length === 1 ? 'مقال واحد' : `${filtered.length} مقالات`;
+
+      if (!filtered.length) {
+        postsGrid.innerHTML = `<div class="empty-state">ما لقينا مقالات مطابقة لبحثك. جرّب كلمة ثانية أو اختر «الكل».</div>`;
+        return;
+      }
+
+      postsGrid.innerHTML = filtered.map(post => `
+        <article class="post-card" data-post-id="${post.id}">
+          <div class="post-thumb ${post.thumb}">
+            <span class="post-cat">${post.cat}</span>
+            <span class="post-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            </span>
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>${post.date}</span>
+              <span>•</span>
+              <span>${post.readTime}</span>
+            </div>
+            <h3>${post.title}</h3>
+            <p>${post.excerpt}</p>
+            <div class="post-footer">
+              <span>اقرأ المقال</span>
+              <span>←</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // فتح المقال عند الضغط على البطاقة
+    postsGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.post-card');
+      if (!card) return;
+      const id = Number(card.getAttribute('data-post-id'));
+      const post = POSTS.find(p => p.id === id);
+      if (!post) return;
+
+      document.getElementById('articleTitle').textContent = post.title;
+      document.getElementById('articleMeta').textContent = `${post.cat} • ${post.date} • وقت القراءة: ${post.readTime}`;
+      document.getElementById('articleBody').innerHTML = post.content.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('articleModal').classList.add('open');
+    });
+
+    // تصفية الأقسام
+    filterPills.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-btn');
+      if (!btn) return;
+      activeCategory = btn.getAttribute('data-cat');
+      filterPills.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPosts();
+    });
+
+    // البحث
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderPosts();
+    });
+
+    // الوسوم
+    document.getElementById('tagsCloud').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tag-btn');
+      if (!btn) return;
+      const tag = btn.getAttribute('data-tag');
+      searchInput.value = tag;
+      searchQuery = tag;
+      activeCategory = 'الكل';
+      filterPills.querySelectorAll('.pill-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-cat') === 'الكل');
+      });
+      renderPosts();
+      document.getElementById('posts').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // نسخ الألوان والروابط السريعة
+    document.body.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-copy]');
+      if (!target) return;
+      const val = target.getAttribute('data-copy');
+      copyText(val, `تم نسخ: ${val}`);
+    });
+
+    // قائمة الجوال
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mainNav = document.getElementById('mainNav');
+    mobileMenuBtn.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+    mainNav.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        mainNav.querySelectorAll('a').forEach(a => a.classList.remove('active'));
+        e.target.classList.add('active');
+        mainNav.classList.remove('open');
+      }
+    });
+
+    // النشرة البريدية
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletterEmail');
+      if (!emailInput.value.trim()) return;
+      showToast('تم اشتراكك بنجاح في النشرة البريدية ✨');
+      emailInput.value = '';
+    });
+
+    // المودالات
+    const articleModal = document.getElementById('articleModal');
+    const codeModal = document.getElementById('codeModal');
+    const bloggerCodePre = document.getElementById('bloggerCodePre');
+    bloggerCodePre.textContent = BLOGGER_XML_TEMPLATE;
+
+    document.getElementById('openCodeBtn').addEventListener('click', () => {
+      codeModal.classList.add('open');
+    });
+    document.getElementById('copyQuickBtn').addEventListener('click', () => {
+      copyText(BLOGGER_XML_TEMPLATE, 'تم نسخ كود Blogger XML بالكامل ✨');
+    });
+    document.getElementById('copyModalCodeBtn').addEventListener('click', () => {
+      copyText(BLOGGER_XML_TEMPLATE, 'تم نسخ كود Blogger XML بالكامل ✨');
+    });
+
+    document.getElementById('closeArticleBtn').addEventListener('click', () => articleModal.classList.remove('open'));
+    document.getElementById('closeCodeBtn').addEventListener('click', () => codeModal.classList.remove('open'));
+    document.getElementById('closeCodeBtn2').addEventListener('click', () => codeModal.classList.remove('open'));
+
+    [articleModal, codeModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+    });
+
+    // تشغيل أولي
+    renderPosts();
+  </script>
+</body>
+</html>
